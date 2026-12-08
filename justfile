@@ -15,15 +15,15 @@ nlx := require("nlx")
 # ---------------------------------------------------------------------------- #
 
 # Default recipe
-default:
+@default:
     just --list
 
 # Clean the .next directory
-clean:
+@clean:
     nlx del-cli .next
 
 # Deploy website to Vercel (dotenvx decrypts VERCEL_* from .env)
-deploy environment="production":
+@deploy environment="production":
     na dotenvx run -- na vercel pull --environment={{ environment }} --yes
     na dotenvx run -- na vercel build --target={{ environment }}
     na dotenvx run -- na vercel deploy --target={{ environment }} --prebuilt
@@ -51,7 +51,7 @@ alias d := deploy
 # Type check with TypeScript's native compiler
 [group("checks"), no-cd]
 [arg("project", long, short, help="Path to tsconfig.json")]
-type-check project="tsconfig.json":
+@type-check project="tsconfig.json":
     na tsc --noEmit --project {{ project }}
 
 # ---------------------------------------------------------------------------- #
@@ -96,5 +96,5 @@ alias ew := eslint-write
 
 # Build and start the Next.js app
 [group("app")]
-start: build
+@start: build
     na next start
