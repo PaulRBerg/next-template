@@ -23,6 +23,11 @@ For production, enable bot protection in Challenge mode (or its equivalent) on t
 traffic on public UI routes. Preserve intended machine access to APIs and webhooks and allow verified crawlers where
 applicable. If the configured host and edge offer no equivalent, report the gap.
 
+For public link previews, allow anonymous `GET` and `HEAD` requests to each shareable page, `/robots.txt` when present,
+and the exact Open Graph and X Card media URLs those pages publish. Configure the exception by method and public path so
+preview clients can read the original HTML and media without cookies or a browser challenge. After deployment, check
+that the HTML contains the intended tags and the media URL returns the declared content type.
+
 After a production deploy, confirm that Vercel has assigned the production alias to the intended ready deployment. Open
 the public origin in a fresh, isolated browser tab without signing in. Check that the expected homepage UI renders, such
 as the “Built with Modern Tools” heading in the template. Vercel Bot Protection can challenge `curl`. Avoid
