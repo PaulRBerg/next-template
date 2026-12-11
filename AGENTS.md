@@ -17,6 +17,17 @@ Use `just` to discover broader workflows. For dependencies, use `ni`, `ni <packa
 `@typescript/native` provides the TypeScript 7 compiler. The `typescript` alias provides the TypeScript 6 API required
 by Next.js and ESLint. Preserve both roles when updating dependencies.
 
+### Production Verification
+
+For production, enable bot protection in Challenge mode (or its equivalent) on the host or CDN for suspected automated
+traffic on public UI routes. Preserve intended machine access to APIs and webhooks and allow verified crawlers where
+applicable. If the configured host and edge offer no equivalent, report the gap.
+
+After a production deploy, confirm that Vercel has assigned the production alias to the intended ready deployment. Open
+the public origin in a fresh, isolated browser tab without signing in. Check that the expected homepage UI renders, such
+as the “Built with Modern Tools” heading in the template. Vercel Bot Protection can challenge `curl`. Avoid
+`vercel curl` for this check because it can create a persistent bypass secret.
+
 ## Code Conventions
 
 ### Names and Types
