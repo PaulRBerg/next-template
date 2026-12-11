@@ -42,6 +42,19 @@ just dev
 The development URL is printed in the terminal. Run `just` to list the available build, quality, and deployment
 recipes.
 
+## Link previews
+
+Set `SITE_URL` to your public origin (for example, `https://example.com`) in the build environment. Without it,
+previews use the Vercel deployment URL and production uses the Vercel project domain when available. Local builds
+fall back to `http://localhost:3000`.
+
+Customize the title, description, and image alt text in `app/layout.tsx`. Edit `artwork/social-preview.svg`, keep the
+headline and artwork within the central square, and regenerate the published card from the repository root:
+
+```bash
+node -e "require('sharp')('artwork/social-preview.svg').png({palette:true}).toFile('public/og.png')"
+```
+
 ## Vercel Deployment
 
 The committed `.env` is encrypted; private decryption keys remain local in the ignored `.env.keys` file. A clone cannot

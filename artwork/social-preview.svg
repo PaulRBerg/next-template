@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Next.js Template</title>
+  <desc id="description">A sculpted black N rises from a field of fine diagonal lines above the title.</desc>
+  <defs>
+    <pattern id="ruling" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M-1 35 35 -1 M33 35 69 -1" fill="none" stroke="#babbb8" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f3f3f0"/>
+  <rect y="162" width="1200" height="174" fill="url(#ruling)"/>
+  <path d="M0 162h1200M0 336h1200" fill="none" stroke="#c4c5c2"/>
+
+  <!-- Top, side and front faces of the extruded N. -->
+  <g transform="translate(458 111)">
+    <path d="m0 55 42-42h64l90 117V55l42-42h64v235l-42 42h-64l-90-117v75l-42 42H0z" fill="#111212"/>
+    <path d="m0 55 42-42h64l-42 42z M196 55l42-42h64l-42 42z" fill="#999c9b"/>
+    <path d="m64 55 42-42 90 117v97z" fill="#5f6361"/>
+    <path d="m260 55 42-42v235l-42 42z M64 118l42 55v75l-42 42z" fill="#424645"/>
+    <path d="M0 55h64l132 172V55h64v235h-64L64 118v172H0z" fill="#111212"/>
+  </g>
+
+  <text x="600" y="512" fill="#111212" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="75" letter-spacing="-3">Next.js Template</text>
+</svg>
