@@ -33,6 +33,17 @@ and the exact Open Graph and X Card media URLs those pages publish. Configure th
 preview clients can read the original HTML and media without cookies or a browser challenge. After deployment, check
 that the HTML contains the intended tags and the media URL returns the declared content type.
 
+Search crawlers and agents read more than the pages. When the site publishes them, add `/sitemap.xml`, `/llms.txt`, and
+the Markdown version of each page (for example `/index.md`) to the same exception. Bot protection challenges every
+client that the host does not verify, so a path outside the exception returns a challenge page in place of the file.
+
+On Vercel, the exception is a firewall rule with the Bypass action. Read it with
+`vercel firewall rules inspect '<rule-name>' --json`. Stage the new path list with
+`vercel firewall rules update '<rule-name>' --condition '<json>'`. `--condition` replaces every condition, so repeat the
+existing method condition and every existing path. Review the draft with `vercel firewall diff`. Publish it with
+`vercel firewall publish` only after the owner approves the diff. Then request each added path without cookies and check
+its status and content type.
+
 After a production deploy, confirm that Vercel has assigned the production alias to the intended ready deployment. Open
 the public origin in a fresh, isolated browser tab without signing in. Check that the expected homepage UI renders, such
 as the “Built with Modern Tools” heading in the template. Vercel Bot Protection can challenge `curl`. Avoid
