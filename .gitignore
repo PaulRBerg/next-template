@@ -1,14 +1,14 @@
 # directories
 .next/
+.vercel
 dist/
 node_modules/
 
 # files
-# dotenvx: commit the encrypted .env, never the private keys or local overrides
-# (negate .env to override a global ignore such as `.env*`)
+# Only dotenvx-encrypted .env and placeholder examples belong in Git.
+.env*
 !.env
-.env.keys
-.env*.local
+!.env.example
 *.log
 next-env.d.ts
 *.tsbuildinfo

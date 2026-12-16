@@ -18,7 +18,7 @@ A Next.js 16 template for building production web applications with React 19, Ty
 - Tailwind CSS 4, tailwind-variants, Base UI, and Lucide icons
 - `SmartImage`, a project wrapper around `next/image` with inferred sizes and fallback alt text
 - Bun, Biome, ESLint, Prettier, Just, Husky, and lint-staged
-- Vercel deployment with encrypted environment variables managed by dotenvx
+- Optional site password and prebuilt Vercel deployments
 
 Some configuration and Just recipes are provided by [devkit](https://github.com/PaulRBerg/devkit).
 
@@ -57,24 +57,72 @@ node -e "require('sharp')('artwork/social-preview.svg').png({palette:true}).toFi
 
 ## Vercel Deployment
 
-The committed `.env` is encrypted; private decryption keys remain local in the ignored `.env.keys` file. A clone cannot
-decrypt the template's environment, so remove that `.env` and create project-specific values:
+Use the CLI from your project root. This workflow needs no Git integration. Start with a fresh project environment. If
+the copy includes the template’s encrypted `.env`, replace it. Never reuse its credentials, keys or `.vercel/`
+directory. Keep plaintext local settings in ignored `.env.local`. Reserve the tracked `.env` for dotenvx-encrypted
+values.
+
+### Select a project
+
+Sign in with `na vercel login` if needed. Replace both example values and inspect the name in the intended team.
 
 ```bash
-na dotenvx set VERCEL_ORG_ID <value>
-na dotenvx set VERCEL_PROJECT_ID <value>
-na dotenvx set VERCEL_TOKEN <value>
+na vercel whoami
+na vercel teams ls --json
+team=my-team
+project=my-site
+na vercel project inspect "$project" --scope "$team" --json
 ```
 
-Add the generated private key to GitHub Actions as `DOTENV_PRIVATE_KEY`. With the GitHub CLI, load it directly from the
-keys file:
+Create a project only after confirming the name is free. Choose another name on collision. Skip creation when relinking
+your own verified project.
 
 ```bash
-gh secret set -f .env.keys
+na vercel project create "$project" --scope "$team"
+na vercel link --yes --project "$project" --scope "$team"
+na vercel project inspect "$project" --scope "$team" --json
+cat .vercel/project.json
 ```
 
-The deployment workflow runs manually through `workflow_dispatch`; enable its commented `push` trigger if deployments
-should run automatically from `main`.
+Check that `orgId` and `projectId` match the selected team and project IDs before setting variables or deploying. For a
+new project, select the Next.js preset explicitly.
+
+```bash
+na vercel project update "$project" --framework nextjs --scope "$team"
+```
+
+### Optional site password
+
+The template is public by default. **For a private site, configure both variables before the first deploy.** Even a
+plain `vercel` invocation can publish the first deployment to production. Enter a strong shared password at the prompt.
+Keep it server-only and out of shell arguments, logs and `NEXT_PUBLIC_*` variables.
+
+```bash
+na vercel env add AUTH_PROTECTION --value 1 --no-sensitive --environment production,preview --scope "$team"
+na vercel env add AUTH_PASSWORD --sensitive --environment production,preview --scope "$team"
+```
+
+`AUTH_PASSWORD` protects every route, including assets, API calls and previews. `AUTH_PROTECTION=1` returns 503 if the
+password is missing. A successful entry sets a signed, host-only, Secure, HttpOnly cookie for 30 days. Rotate the
+password and redeploy to invalidate existing cookies on the new deployment. Older deployment URLs retain their original
+settings. Keep application-level authorization checks in place. Test locally with the same variables in `.env.local` and
+`just dev`, or run `node --conditions=react-server --experimental-strip-types --test tests/gate.test.ts` without
+secrets.
+
+### Deploy to production
+
+```bash
+na vercel pull --yes --environment production --scope "$team"
+na vercel build --prod --scope "$team"
+na vercel deploy --prebuilt --prod --scope "$team"
+```
+
+Verify the production alias and open it in a fresh browser session. For a private site, check that a direct asset
+request also requires access and that entering the password opens the site.
+
+The optional manual GitHub Actions workflow runs `just deploy production`. For CI only, supply a project-specific
+`VERCEL_TOKEN` and the verified `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` through a fresh dotenvx-encrypted `.env`. Set
+`DOTENV_PRIVATE_KEY` as a GitHub Actions secret and keep `.env.keys` local.
 
 ## Contributing
 
