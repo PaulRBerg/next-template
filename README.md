@@ -19,6 +19,7 @@ A Next.js 16 template for building production web applications with React 19, Ty
 - `SmartImage`, a project wrapper around `next/image` with inferred sizes and fallback alt text
 - Bun, Biome, ESLint, Prettier, Just, Husky, and lint-staged
 - Optional site password and prebuilt Vercel deployments
+- Canonical URLs, social cards, WebSite JSON-LD, a sitemap, crawler rules and a Markdown homepage
 
 Some configuration and Just recipes are provided by [devkit](https://github.com/PaulRBerg/devkit).
 
@@ -63,6 +64,28 @@ headline and artwork within the central square, and regenerate the published car
 
 ```bash
 node -e "require('sharp')('artwork/social-preview.svg').png({palette:true}).toFile('public/og.png')"
+```
+
+## Search and agent access
+
+The homepage uses the name and summary from `lib/site.ts` for its heading, metadata and `WebSite` JSON-LD. Replace
+the examples in `lib/home.ts` when you customize `app/page.tsx`. If you change the page structure, update
+`app/index.md/route.ts` too. The Markdown route shares the page data but does not convert JSX automatically.
+
+For each new public page, set its own title, description, canonical and social metadata. Add its canonical HTML URL to
+`app/sitemap.ts`. Only supply `lastModified` when you know when the content changed. For pages with a Markdown version,
+link it from the page metadata and `app/llms.txt/route.ts`, then extend the negotiation in `proxy.ts`.
+
+`app/robots.ts` allows crawling and signals support for search and AI answers. It states no preference about training.
+Private sites keep every route behind the password gate, including crawler files.
+
+After a public deployment, check the [firewall exceptions](./AGENTS.md#production-verification). With `SITE_URL` set
+to the public origin, compare the HTML and Markdown responses through the CDN. The Markdown response should match
+`/index.md` and include `Vary: Accept`. Next.js can replace `Vary` on HTML, so the proxy requests revalidation.
+
+```bash
+curl -fsSI "$SITE_URL/"
+curl -fsSi -H 'Accept: text/markdown' "$SITE_URL/"
 ```
 
 ## Vercel Deployment

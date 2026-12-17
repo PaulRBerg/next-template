@@ -36,9 +36,10 @@ and the exact Open Graph and X Card media URLs those pages publish. Configure th
 preview clients can read the original HTML and media without cookies or a browser challenge. After deployment, check
 that the HTML contains the intended tags and the media URL returns the declared content type.
 
-Search crawlers and agents read more than the pages. When the site publishes them, add `/sitemap.xml`, `/llms.txt`, and
-the Markdown version of each page (for example `/index.md`) to the same exception. Bot protection challenges every
-client that the host does not verify, so a path outside the exception returns a challenge page in place of the file.
+When a public site publishes them, add `/sitemap.xml`, `/llms.txt` and each Markdown path to the same exception.
+Otherwise, unverified clients can receive a challenge instead of the file. The template publishes `/index.md` for the
+homepage. When you replace the starter page, keep its HTML and Markdown content consistent. Follow the
+[search and agent access guide](README.md#search-and-agent-access) to check both responses.
 
 On Vercel, the exception is a firewall rule with the Bypass action. Read it with
 `vercel firewall rules inspect '<rule-name>' --json`. Stage the new path list with
