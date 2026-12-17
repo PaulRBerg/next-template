@@ -40,6 +40,10 @@ test("only HTML navigations receive the standalone password form", async () => {
   assert.equal(challenge.headers.get("cache-control"), "private, no-store");
   assert.ok((await challenge.text()).includes('action="/_access"'));
   const requests = [
+    ["/robots.txt", "GET"],
+    ["/sitemap.xml", "HEAD"],
+    ["/index.md", "GET"],
+    ["/llms.txt", "GET"],
     ["/api/data", "GET"],
     ["/_next/static/app.js", "GET"],
     ["/_next/image", "GET"],
@@ -50,6 +54,7 @@ test("only HTML navigations receive the standalone password form", async () => {
     requests.map(async ([path, method]) => {
       const response = await passwordGate(new NextRequest(origin + path, { method }), protectedEnv);
       assert.equal(response.status, 401);
+      assert.equal(response.headers.get("x-robots-tag"), "noindex");
       assert.equal(await response.text(), "");
     })
   );

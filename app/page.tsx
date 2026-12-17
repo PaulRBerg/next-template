@@ -1,7 +1,7 @@
-import type { LucideIcon } from "lucide-react";
-import { Blocks, Code, Component, Layers, Package, Palette, Shield, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import { cn } from "@/lib/cn";
+import type { TechItem } from "@/lib/home";
+import { home, TECH_STACK } from "@/lib/home";
 import { site } from "@/lib/site";
 import { Button } from "@/ui/Button";
 import { ContactForm } from "@/ui/ContactForm";
@@ -14,7 +14,7 @@ import { Timestamp } from "@/ui/Timestamp";
 const preview = { description: site.description, images: [site.image], title: site.name };
 
 export const metadata: Metadata = {
-  alternates: { canonical: site.url },
+  alternates: { canonical: site.url, types: { "text/markdown": "/index.md" } },
   openGraph: { ...preview, siteName: site.name, type: "website", url: site.url },
   twitter: { ...preview, card: "summary_large_image" },
 };
@@ -29,73 +29,6 @@ const website = {
   url: site.url.href,
 };
 
-type TechItem = {
-  description: string;
-  icon: LucideIcon;
-  name: string;
-  url: string;
-  version: string;
-};
-
-const TECH_STACK: TechItem[] = [
-  {
-    description: "React framework",
-    icon: Zap,
-    name: "Next.js",
-    url: "https://nextjs.org",
-    version: "v16",
-  },
-  {
-    description: "UI library",
-    icon: Component,
-    name: "React",
-    url: "https://react.dev",
-    version: "v19",
-  },
-  {
-    description: "Typed functional effects",
-    icon: Layers,
-    name: "Effect-ts",
-    url: "https://effect.website",
-    version: "v4",
-  },
-  {
-    description: "Type safety",
-    icon: Code,
-    name: "TypeScript",
-    url: "https://typescriptlang.org",
-    version: "v7",
-  },
-  {
-    description: "Utility-first CSS",
-    icon: Palette,
-    name: "Tailwind CSS",
-    url: "https://tailwindcss.com",
-    version: "v4",
-  },
-  {
-    description: "Fast runtime",
-    icon: Package,
-    name: "Bun",
-    url: "https://bun.sh",
-    version: "",
-  },
-  {
-    description: "Linting & formatting",
-    icon: Shield,
-    name: "BiomeJS",
-    url: "https://biomejs.dev",
-    version: "",
-  },
-  {
-    description: "Headless components",
-    icon: Blocks,
-    name: "Base UI",
-    url: "https://base-ui.com",
-    version: "v1",
-  },
-];
-
 function HeaderSection() {
   return (
     <header className="flex flex-col items-center gap-4 text-center">
@@ -106,13 +39,13 @@ function HeaderSection() {
       </div>
       <ol className="list-inside list-decimal text-center font-mono text-sm/6">
         <li className="mb-2 tracking-[-.01em]">
-          Get started by editing{" "}
+          {home.edit}{" "}
           <code className="rounded-sm bg-black/5 px-1 py-0.5 font-mono font-semibold dark:bg-white/6">
-            app/page.tsx
+            {home.file}
           </code>
           .
         </li>
-        <li className="tracking-[-.01em]">Save and see your changes instantly.</li>
+        <li className="tracking-[-.01em]">{home.save}</li>
       </ol>
     </header>
   );
@@ -144,7 +77,7 @@ function TechCard({ tech }: { tech: TechItem }) {
 function TechStackSection() {
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-center text-lg font-semibold sm:text-left">Template Stack</h2>
+      <h2 className="text-center text-lg font-semibold sm:text-left">{home.stack}</h2>
       <div className="grid grid-cols-2 gap-3">
         {TECH_STACK.map((tech) => (
           <TechCard key={tech.name} tech={tech} />
@@ -157,18 +90,18 @@ function TechStackSection() {
 function InteractiveUISection() {
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-center text-lg font-semibold sm:text-left">Interactive Components</h2>
+      <h2 className="text-center text-lg font-semibold sm:text-left">{home.components}</h2>
       <div className="flex flex-col gap-4">
         {/* Button Variants */}
         <div className="flex flex-col flex-wrap items-center gap-4 sm:flex-row">
           <Button asChild size="md" variant="primary">
-            <SmartLink href="https://vercel.com/new">
+            <SmartLink href={home.deploy.url}>
               <SmartImage aria-hidden className="size-5 dark:invert" src="/vercel.svg" />
-              Deploy on Vercel
+              {home.deploy.label}
             </SmartLink>
           </Button>
           <Button asChild size="md" variant="secondary">
-            <SmartLink href="https://nextjs.org/docs">Next.js docs</SmartLink>
+            <SmartLink href={home.docs.url}>{home.docs.label}</SmartLink>
           </Button>
         </div>
 
@@ -186,7 +119,7 @@ function InteractiveUISection() {
 
         {/* Headless UI with Base UI */}
         <div className="border-t border-black/8 pt-4 dark:border-white/[.145]">
-          <p className="mb-3 text-xs text-gray-600 dark:text-gray-400">Headless UI with Base UI</p>
+          <p className="mb-3 text-xs text-gray-600 dark:text-gray-400">{home.dialog}</p>
           <DemoDialog />
         </div>
       </div>
@@ -197,9 +130,7 @@ function InteractiveUISection() {
 function FormSection() {
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-center text-lg font-semibold sm:text-left">
-        Form Validation with Effect Schema
-      </h2>
+      <h2 className="text-center text-lg font-semibold sm:text-left">{home.form}</h2>
       <ContactForm />
     </div>
   );

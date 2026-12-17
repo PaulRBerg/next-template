@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { cn } from "@/lib/cn";
 import { subscribe } from "@/lib/effect/actions";
+import { subscriptionDemo } from "@/lib/home";
 import { Button } from "./Button";
 
 type FormState = { success: boolean; error?: string; email?: string } | null;
@@ -35,10 +36,8 @@ export function ContactForm() {
   return (
     <form action={formAction} className="space-y-3">
       <div className="text-center">
-        <h3 className="font-semibold">Subscription demo</h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
-          Check an email address without signing up.
-        </p>
+        <h3 className="font-semibold">{subscriptionDemo.title}</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400">{subscriptionDemo.description}</p>
       </div>
 
       <div className="space-y-2">
