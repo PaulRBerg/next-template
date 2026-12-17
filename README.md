@@ -42,6 +42,16 @@ just dev
 The development URL is printed in the terminal. Run `just` to list the available build, quality, and deployment
 recipes.
 
+## Cookie consent
+
+The footer's `CookieConsent` saves the choice in local storage under `cookie-consent`. The starter loads no
+trackers and sets no optional cookies. Update the banner copy in `ui/CookieConsent.tsx` to describe the services
+you add and what they do.
+
+In a Client Component, import `useCookieConsent` from `@/lib/cookie-consent` and gate optional features with
+`useCookieConsent() === "granted"`. During server rendering the choice is unknown (`undefined`). When a visitor
+withdraws consent through **Cookie settings**, stop the service and clear its cookies.
+
 ## Link previews
 
 Set `SITE_URL` to your public origin (for example, `https://example.com`) in the build environment. Without it,

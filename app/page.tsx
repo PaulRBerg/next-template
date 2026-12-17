@@ -3,6 +3,7 @@ import { Blocks, Code, Component, Layers, Package, Palette, Shield, Zap } from "
 import { cn } from "@/lib/cn";
 import { Button } from "@/ui/Button";
 import { ContactForm } from "@/ui/ContactForm";
+import { CookieConsent } from "@/ui/CookieConsent";
 import { DemoDialog } from "@/ui/DemoDialog";
 import { SmartImage } from "@/ui/SmartImage";
 import { SmartLink } from "@/ui/SmartLink";
@@ -206,6 +207,7 @@ function FooterLinks() {
           </SmartLink>
         </Button>
       ))}
+      <CookieConsent />
     </div>
   );
 }
