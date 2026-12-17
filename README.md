@@ -54,11 +54,11 @@ withdraws consent through **Cookie settings**, stop the service and clear its co
 
 ## Link previews
 
-Set `SITE_URL` to your public origin (for example, `https://example.com`) in the build environment. Without it,
-previews use the Vercel deployment URL and production uses the Vercel project domain when available. Local builds
-fall back to `http://localhost:3000`.
+Set `SITE_URL` to your public origin (for example, `https://example.com`) at build time, including on previews.
+Otherwise the template uses `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`, then `http://localhost:3000`.
+Check the canonical URL before publishing a build made outside Vercel.
 
-Customize the title, description, and image alt text in `app/layout.tsx`. Edit `artwork/social-preview.svg`, keep the
+Customize the name, description, language and image alt text in `lib/site.ts`. Edit `artwork/social-preview.svg`, keep the
 headline and artwork within the central square, and regenerate the published card from the repository root:
 
 ```bash

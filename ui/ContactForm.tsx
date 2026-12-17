@@ -23,10 +23,10 @@ export function ContactForm() {
         )}
       >
         <p className="text-sm text-green-800 dark:text-green-200">
-          ✅ Thanks for subscribing! We'll keep you updated.
+          ✅ The email format is valid. No subscription was created.
         </p>
         <Button className="mt-2" onClick={reloadPage} size="sm" variant="ghost">
-          Subscribe another email
+          Try another email
         </Button>
       </div>
     );
@@ -35,9 +35,9 @@ export function ContactForm() {
   return (
     <form action={formAction} className="space-y-3">
       <div className="text-center">
-        <h3 className="font-semibold">Stay Updated</h3>
+        <h3 className="font-semibold">Subscription demo</h3>
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          Get notified about new template updates
+          Check an email address without signing up.
         </p>
       </div>
 
@@ -58,7 +58,7 @@ export function ContactForm() {
       </div>
 
       <Button className="w-full" disabled={isPending} size="sm" type="submit">
-        {isPending ? "Subscribing..." : "Subscribe"}
+        {isPending ? "Checking..." : "Check email"}
       </Button>
     </form>
   );
