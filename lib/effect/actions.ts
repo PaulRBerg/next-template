@@ -13,12 +13,9 @@ type FormState = { success: boolean; error?: string; email?: string } | null;
 // (each submission is independent; use prevState for retry tracking or progressive validation)
 const subscribeEffect = (_prevState: FormState, formData: FormData) =>
   Effect.gen(function* () {
-    const email = formData.get("email") as string;
+    const input = yield* Schema.decodeUnknownEffect(EmailSchema)({ email: formData.get("email") });
 
-    // Decode with Effect Schema
-    const input = yield* Schema.decodeUnknownEffect(EmailSchema)({ email });
-
-    // Simulate API call (Effect.sleep replaces setTimeout)
+    // Simulate API call
     yield* Effect.sleep("1 second");
 
     return { email: input.email, success: true as const };

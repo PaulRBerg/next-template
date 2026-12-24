@@ -1,6 +1,6 @@
 import { Schema } from "effect";
 
-// Email validation schema (replaces Zod)
+// Email validation schema
 export const EmailSchema = Schema.Struct({
   email: Schema.String.check(
     Schema.isPattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/u, {

@@ -6,14 +6,12 @@ import { subscribe } from "@/lib/effect/actions";
 import { subscriptionDemo } from "@/lib/home";
 import { Button } from "./Button";
 
-type FormState = { success: boolean; error?: string; email?: string } | null;
-
 function reloadPage() {
   window.location.reload();
 }
 
 export function ContactForm() {
-  const [state, formAction, isPending] = useActionState<FormState, FormData>(subscribe, null);
+  const [state, formAction, isPending] = useActionState(subscribe, null);
 
   if (state?.success) {
     return (

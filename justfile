@@ -2,15 +2,6 @@
 import "./node_modules/@prb/devkit/just/base.just"
 
 # ---------------------------------------------------------------------------- #
-#                                 DEPENDENCIES                                 #
-# ---------------------------------------------------------------------------- #
-
-# Ni: https://github.com/antfu-collective/ni
-na := require("na")
-ni := require("ni")
-nlx := require("nlx")
-
-# ---------------------------------------------------------------------------- #
 #                                   COMMANDS                                   #
 # ---------------------------------------------------------------------------- #
 
@@ -84,12 +75,12 @@ alias ew := eslint-write
 #                                      APP                                     #
 # ---------------------------------------------------------------------------- #
 
-# Start the Next.js app
+# Build the Next.js app
 [group("app")]
 @build:
     na next build
 
-# Start the Next.js app in dev mode on a random port
+# Start the Next.js app in dev mode
 [group("app")]
 @dev *args:
     na next dev {{ args }}
